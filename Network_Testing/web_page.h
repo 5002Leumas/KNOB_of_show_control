@@ -16,7 +16,22 @@
                    "<script>"                                                   \
                    "document.getElementById(\"demo\").innerText = \" Hello \";" \
                    "</script>"                                                  \
+                   "<div class='card'>"                                         \
+                   "<h3>Current Encoder</h3>"                                   \
+                   "<span id='enc'>0</span>"                                    \
+                   "</div>"                                                     \
                    "</body>"                                                    \
-                   "</html>"
+                   "</html>"                                                    \
+                   "<script>"                                                   \
+                   "function updateEnc(){"                                      \
+                   " fetch('encoder.cgi')"                                      \
+                   " .then(r=>r.json())"                                        \
+                   " .then(data=>{"                                             \
+                   " document.getElementById('enc').innerHTML = data.enc;"      \
+                   " });"                                                       \
+                   "}"                                                          \
+                   "setInterval(updateEnc, 1000);"                              \
+                   "updateEnc();"                                               \
+                   "</script>"
 
 #endif /* _WEB_PAGE_H_ */

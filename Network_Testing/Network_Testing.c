@@ -11,6 +11,8 @@
 
 #include "quadrature_encoder.pio.h"
 
+#include <string.h>
+
 /* Network */
 static wiz_NetInfo g_net_info = {
     .mac = {0x00, 0x08, 0xDC, 0x12, 0x34, 0x56}, // MAC address
@@ -19,6 +21,8 @@ static wiz_NetInfo g_net_info = {
     .gw = {192, 168, 11, 1},                     // Gateway
     .dns = {8, 8, 8, 8},                         // DNS server
 };
+
+volatile int g_encoder_value = 0;
 
 /* Buffer */
 #define ETHERNET_BUF_MAX_SIZE (1024 * 2)
@@ -44,6 +48,21 @@ static uint8_t g_http_recv_buf[ETHERNET_BUF_MAX_SIZE] = {
     0,
 };
 static uint8_t g_http_socket_num_list[HTTP_SOCKET_MAX_NUM] = {0, 1, 2, 3};
+
+int count = 0;
+uint8_t predefined_get_cgi_processor(uint8_t *uri_name, uint8_t *buf, uint16_t *len)
+{
+    if (strstr((char *)uri_name, "encoder.cgi"))
+    {
+
+        sprintf((char *)buf, "{\"enc\":%d}", g_encoder_value);
+
+        *len = strlen((char *)buf);
+        return 1;
+    }
+
+    return 0;
+}
 
 int main()
 {
@@ -92,9 +111,9 @@ int main()
         printf("Hello, world!\n");
         sleep_ms(1000);
 
-        encoder_value = quadrature_encoder_get_count(encoder_pio,
-                                                     quadrature_pio_offset);
+        g_encoder_value = quadrature_encoder_get_count(encoder_pio,
+                                                       quadrature_pio_offset);
 
-        printf("Encoder Value: %d\n", encoder_value);
+        printf("Encoder Value: %d\n", g_encoder_value);
     }
 }

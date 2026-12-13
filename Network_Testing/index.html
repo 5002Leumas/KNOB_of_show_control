@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pico Network Control</title>
+</head>
+<body>
+    <h1>Pico Network Control</h1>
+    <p>Browser time: <span id="time">Loading...</span></p>
+    <button id="message-button" type="button">Run JavaScript</button>
+
+    <script>
+        const timeElement = document.getElementById("time");
+        const button = document.getElementById("message-button");
+
+        function updateTime() {
+            timeElement.textContent = new Date().toLocaleTimeString();
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+        button.addEventListener("click", () => {
+            alert("JavaScript is running in the Pico-served page.");
+        });
+    </script>
+</body>
+</html>
