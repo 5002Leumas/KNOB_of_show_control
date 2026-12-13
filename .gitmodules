@@ -1,0 +1,3 @@
+[submodule "third_party/WIZnet-PICO-C"]
+	path = third_party/WIZnet-PICO-C
+	url = https://github.com/WIZnet-ioNIC/WIZnet-PICO-C.git
